@@ -1,0 +1,237 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Background */
+.background{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg,#0f172a,#111827,#000);
+    z-index:-3;
+}
+
+/* Progress */
+.progress{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    background:rgba(255,255,255,.15);
+    z-index:9999;
+}
+
+.bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#60a5fa,#38bdf8,#ffffff);
+    transition:.3s;
+}
+
+/* Slide */
+.slide{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+/* Foto */
+.photo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    animation:zoom 10s ease-in-out infinite alternate;
+}
+
+/* Overlay */
+.slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+/* Glass */
+.glass{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:500px;
+    padding:28px;
+    border-radius:24px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    animation:fadeUp 1.2s;
+}
+
+.glass h1{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.glass h2{
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+.glass p{
+    line-height:1.8;
+    font-size:1rem;
+}
+
+.glass span{
+    display:block;
+    margin-top:22px;
+    opacity:.8;
+    animation:float 2s infinite;
+}
+
+/* Ending */
+.ending{
+    background:#000;
+    overflow:hidden;
+}
+
+.thanks{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:650px;
+    text-align:center;
+    animation:fadeUp 2s;
+}
+
+.thanks h1{
+    font-size:2.7rem;
+    margin-bottom:20px;
+}
+
+.thanks p{
+    line-height:2;
+    font-size:1.08rem;
+    color:#eee;
+}
+
+.thanks h3{
+    margin-top:35px;
+    color:#9ecfff;
+    font-weight:500;
+}
+
+/* Bintang */
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(white 1px,transparent 1px);
+    background-size:60px 60px,90px 90px;
+    background-position:0 0,30px 30px;
+    opacity:.35;
+    animation:starsMove 30s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#4da3ff;
+    border-radius:20px;
+}
+
+/* Animasi */
+@keyframes zoom{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.12);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-300px);
+    }
+}
+
+/* HP */
+@media(max-width:600px){
+
+.glass{
+    padding:22px;
+}
+
+.glass h1{
+    font-size:1.7rem;
+}
+
+.glass p{
+    font-size:.95rem;
+}
+
+.thanks h1{
+    font-size:2.2rem;
+}
+
+.thanks p{
+    font-size:1rem;
+}
+
+}
+.slide{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.slide.show{
+    opacity:1;
+    transform:translateY(0);
+}
